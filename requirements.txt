@@ -1,0 +1,7 @@
+numpy
+opencv-python
+torch>=2
+torchvision
+pytest
+# Depth Anything 3 (install separately, see README):
+#   pip install git+https://github.com/ByteDance-Seed/Depth-Anything-3.git
