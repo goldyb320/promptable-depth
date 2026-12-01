@@ -1,13 +1,12 @@
 """Mask + depth map -> one distance per object.
 
-This is the glue between SAM 3 (masks) and DA3 (depth). Every knob here is a
-candidate for the ablation table:
+This is the connector between SAM 3 (masks) and DA3 (depth)
 
-  * aggregation: median (default), mean, trimmed mean, near percentile
-  * erosion:     shrink the mask so boundary pixels (which pick up background
-                 depth after upsampling / from mask slop) don't bias the result
-  * conf_pct:    drop the least-confident X% of DA3 pixels inside the mask
-  * range:       report Euclidean range (matches a tape measure) instead of z-depth
+  aggregation: median (default), mean, trimmed mean, near percentile
+  erosion:     shrink the mask so boundary pixels (which pick up background
+                    depth after upsampling / from mask slop) don't bias the result
+  conf_pct:    drop the least-confident % of DA3 pixels inside the mask
+  range:       report range instead of z-depth
 """
 from __future__ import annotations
 
@@ -22,8 +21,8 @@ from .metric import z_to_range
 @dataclass
 class ObjectDistance:
     distance_m: float
-    n_pixels: int          # pixels actually used after erosion/filtering
-    spread_m: float        # IQR of depths used; large = mask straddles fg/bg
+    n_pixels: int          # pixels actually used filtering
+    spread_m: float        # IQR of depths used, large = mask straddles fg/bg
     eroded_fallback: bool  # True if erosion removed everything and we used the raw mask
 
 

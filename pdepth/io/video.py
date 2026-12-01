@@ -8,10 +8,8 @@ import numpy as np
 
 
 def iter_frames(path: str, stride: int = 1, max_frames: int | None = None) -> Iterator[tuple[int, np.ndarray]]:
-    """Yields (frame_idx, rgb_uint8). frame_idx is the index in the ORIGINAL video.
-
-    OpenCV applies phone rotation metadata by default (CAP_PROP_ORIENTATION_AUTO),
-    so portrait videos come out upright. Check one frame visually anyway: SAM 3
+    """ OpenCV applies phone rotation metadata by default (CAP_PROP_ORIENTATION_AUTO),
+    so portrait videos come out upright. Check one frame visually anyway, SAM 3
     must see the same orientation, or masks and depth won't line up.
     """
     cap = cv2.VideoCapture(path)

@@ -103,7 +103,7 @@ class DA3DepthEstimator:
                 d = raw_to_metric(depth[n], K_proc)
             else:
                 # Nested output is already metric. Prefer your calibration if you
-                # have it; otherwise use the intrinsics DA3 estimated.
+                # have it; otherwise use the intrinsics DA3 estimated (surprisingly good).
                 K_proc = (
                     scale_intrinsics(self.K_orig, orig_hw, proc_hw)
                     if self.K_orig is not None

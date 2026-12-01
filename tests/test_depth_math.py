@@ -1,5 +1,5 @@
 """CPU-only tests for the math that turns DA3 output into object distances.
-Run: pytest -q
+Just Tests for focal length -> metric conversions and such.
 """
 import numpy as np
 import pytest

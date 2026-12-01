@@ -1,5 +1,7 @@
 """Save / load depth maps so SAM 3 and evaluation code can use them later.
 
+***DISCLAIMER: This part i had Claude help me write, so it may be a bit verbose and not python I am used to.***
+
 Layout (the contract with the rest of the team):
 
     outputs/<video_name>/depth/<frame_idx:06d>.npz
@@ -11,9 +13,6 @@ Layout (the contract with the rest of the team):
 
 frame_idx is the ORIGINAL video frame index, so it lines up with SAM 3's
 frame indices even if we only process every k-th frame.
-
-Stored at processed resolution (~504 px) in float16 to keep files small;
-load_depth(..., out_hw=mask.shape) upsamples to match a SAM 3 mask.
 """
 from __future__ import annotations
 
